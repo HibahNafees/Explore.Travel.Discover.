@@ -35,6 +35,7 @@
 - [x] Admin: buildsandbugs@gmail.com promoted 2026-12-07. (To add more admins: register on the site, then
   `cd /var/www/travel-site && sudo -u www-data php bin/make-admin.php you@example.com`)
 - SMTP not configured (password-reset / booking emails won't send). (T-181)
-- Vercel deploy https://explore-travel-discover.vercel.app is up (same 11 destinations). Unconfirmed whether it uses the same DB: owner's 2026-12-06 sign-up isn't in devbox's DB. (T-182)
+- Vercel deploy https://explore-travel-discover.vercel.app shares the SAME TiDB database (confirmed 2026-12-07, T-182 closed): users, bookings and admin roles are common to both sites.
+- Owner cannot open the sslip.io URL from their network; reachable from outside probes (T-184, open).
 - Updating: commit+push here, then `cd /var/www/travel-site && git pull && composer install --no-dev`.
 - [x] Registered in pm as `travel-site` (project 4). Tickets: T-181 SMTP, T-182 Vercel DB question, T-183 deploy run (closed).

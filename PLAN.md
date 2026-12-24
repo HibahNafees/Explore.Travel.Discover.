@@ -1,5 +1,10 @@
 # PLAN — deploy travel site on devbox
 
+## Status (2026-12-24)
+- Live: https://travel.66-135-1-187.sslip.io (owner confirmed it opens, T-184 closed). Open tickets: none.
+- Contact-form email works (T-181): Gmail SMTP as waypassed.help@gmail.com, app password in vault row `travel-smtp`.
+- Next: only if wanted, add the same SMTP settings to the Vercel copy's environment variables (it sends no email now).
+
 ## Decisions / notes
 - **Host:** `travel.66-135-1-187.sslip.io` — same pattern as halloween / qr-wifi / transcripts
   (own sslip.io subdomain, own nginx site file, own Let's Encrypt cert via `certbot --nginx`).
@@ -34,8 +39,11 @@
 ## Follow-ups (not done)
 - [x] Admin: buildsandbugs@gmail.com promoted 2026-12-07. (To add more admins: register on the site, then
   `cd /var/www/travel-site && sudo -u www-data php bin/make-admin.php you@example.com`)
-- SMTP not configured (password-reset / booking emails won't send). (T-181)
+- [x] SMTP (T-181, 2026-12-23): Gmail `smtp.gmail.com:587` TLS, user/from `waypassed.help@gmail.com`, name "Explore Travel";
+  app password in vault row `travel-smtp`, copied into the live `.env` (backup `.env.bak-T181`). The only mail the site
+  sends is the contact form, to CONTACT_TO (= the same Gmail), with the visitor as Reply-To. Test send passed.
+  The Vercel copy needs the same env vars to send mail (not done; owner's call).
 - Vercel deploy https://explore-travel-discover.vercel.app shares the SAME TiDB database (confirmed 2026-12-07, T-182 closed): users, bookings and admin roles are common to both sites.
-- Owner cannot open the sslip.io URL from their network; reachable from outside probes (T-184, open).
+- [x] T-184 closed 2026-12-23: the owner can open the sslip.io URLs.
 - Updating: commit+push here, then `cd /var/www/travel-site && git pull && composer install --no-dev`.
-- [x] Registered in pm as `travel-site` (project 4). Tickets: T-181 SMTP, T-182 Vercel DB question, T-183 deploy run (closed).
+- [x] Registered in pm as `travel-site` (project 4). Tickets: T-181 SMTP, T-182 Vercel DB question, T-183 deploy run, T-184 reachability (all closed).
